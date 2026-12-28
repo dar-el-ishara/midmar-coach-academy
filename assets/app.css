@@ -244,6 +244,7 @@ textarea{min-height:80px;resize:vertical}
 .pill-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
 .pill-row::-webkit-scrollbar{display:none}
 .pill-row .chip{cursor:pointer}
+.pill-row button.chip{min-height:38px;padding:8px 14px;font-size:12.5px;display:inline-flex;align-items:center}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(min-width:620px){
   .stat-grid{grid-template-columns:repeat(4,1fr)}

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T14:22:19.041Z",
+  "at": "2026-12-28T14:24:57.101Z",
   "results": [
     {
       "name": "home renders",
@@ -14,7 +14,7 @@
     {
       "name": "all assets cached",
       "ok": true,
-      "detail": "cache=mca-v1.1.0 entries=19"
+      "detail": "cache=mca-v1.1.1 entries=19"
     },
     {
       "name": "offline: home renders",
@@ -44,7 +44,7 @@
     {
       "name": "quiz score saved",
       "ok": true,
-      "detail": "{\"P0-01\":{\"correct\":1,\"total\":7,\"at\":\"2026-12-28T14:22:17.151Z\"}}"
+      "detail": "{\"P0-01\":{\"correct\":1,\"total\":7,\"at\":\"2026-12-28T14:24:55.213Z\"}}"
     },
     {
       "name": "backup export/import round-trip",

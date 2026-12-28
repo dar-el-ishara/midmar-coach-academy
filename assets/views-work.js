@@ -115,7 +115,7 @@ window.App.views = window.App.views || {};
         '<h3>' + esc(c.text) + '</h3>' +
         '<div class="sub"><span>' + esc(c.domain) + '</span><span>' + esc(c.level) + '</span>' +
         (c.hasLessonText ? '<span class="chip brand">درس بنص</span>' : '<span class="chip">بلا نص</span>') +
-        (c.task ? '<span class="chip ghost">' + esc(c.task.split('·')[0].trim()) + '</span>' : '') +
+        (c.taskIds && c.taskIds.length ? '<span class="chip ghost">' + esc(c.taskIds[0]) + '</span>' : '') +
         '</div></div></a>';
     }).join('');
 

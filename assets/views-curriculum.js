@@ -69,6 +69,14 @@ window.App.views = window.App.views || {};
         '<div class="tiny muted nowrap">' + p + '%</div></a>';
     }).join('');
 
+    var firstRun = done === 0 ? '<div class="card card-pad" style="margin-top:14px">' +
+      '<h2 style="font-size:15px;margin-bottom:8px">أول مرة تفتح التطبيق؟ تلات خطوات</h2>' +
+      '<ol class="small" style="padding-inline-start:18px;margin:0">' +
+        '<li>افتح <b>المرحلة صفر</b> واقرا أول درس (قراية ١٥ دقيقة).</li>' +
+        '<li>نفّذ المهمة التطبيقية اللي في آخر الدرس، وبعدها اختبر نفسك في ٧ أسئلة.</li>' +
+        '<li>علّم الدرس كمقروء — تقدمك بيتحفظ على جهازك لوحده.</li>' +
+      '</ol></div>' : '';
+
     return '' +
       '<section class="hero">' +
         '<div class="row-between" style="align-items:flex-start">' +
@@ -84,7 +92,7 @@ window.App.views = window.App.views || {};
           '<div><b>' + A.fmt(m.competencies) + '</b><span>كفاءة</span></div>' +
         '</div>' +
       '</section>' +
-
+      firstRun +
       '<div class="stat-grid" style="margin-top:14px">' +
         '<div class="stat"><b>' + A.fmt(m.lessonsVisible) + '</b><span>درس في المنهج المتاح</span></div>' +
         '<div class="stat"><b>' + A.fmt(written) + '</b><span>درس بنص كامل</span></div>' +
@@ -140,8 +148,10 @@ window.App.views = window.App.views || {};
 
     var done = d.lessons.filter(function (e) { return A.lessonDone(e.id); }).length;
     return '<h1 style="font-size:18px">المرحلة صفر — ابدأ من هنا</h1>' +
-      '<p class="small muted">' + A.fmt(d.count) + ' درسًا مدخلًا، كل واحد بنص كامل: ١٣ عنصر + ٧ أسئلة + رسمة. ' +
-      'الترتيب هنا بالخيوط الثمانية، من غير أرقام كفاءات.</p>' +
+      '<p class="small muted">' + A.fmt(d.count) + ' درسًا مدخلًا، كل واحد بنص كامل: ١٣ عنصر + ٧ أسئلة + رسمة.</p>' +
+      '<div class="card card-pad" style="margin-top:10px;background:#f8fbf9">' +
+        '<p class="small" style="margin:0"><b>الخيوط الثمانية</b> = المواضيع اللي المنهج كله مبني عليها: القوانين والسلامة · علوم الجسم · علوم اللاعب · علم التدريب · اللعبة · عين المدرب · التخصصات · القيادة. كل درس هنا واقع تحت خيط، والترتيب بيمشي من الأسهل للأصعب.</p>' +
+      '</div>' +
       '<div class="card card-pad" style="margin-top:12px"><div class="row-between">' +
         '<b class="small">' + A.fmt(done) + ' من ' + A.fmt(d.count) + ' خلصتهم</b>' +
         '<a class="btn sm primary" href="#/lesson/P0-01">ابدأ من الدرس الأول</a></div>' +
@@ -169,6 +179,10 @@ window.App.views = window.App.views || {};
       A.fmt(m.lessonsInMap) + ' درسًا في الخريطة. المتاح للقراءة دلوقتي: ' + A.fmt(m.lessonsVisible) +
       ' درسًا، منهم ' + A.fmt(m.lessonsWithText) + ' بنص كامل.</p>' +
       '<div class="list" style="margin-top:14px">' + rows + '</div>' +
+      '<div class="card card-pad" style="margin-top:14px;background:#fffdf7;border-color:#f0dfb6">' +
+        '<b class="small">المرحلة ٠ في الخريطة كل دروسها معزولة</b>' +
+        '<p class="small" style="margin:6px 0 10px">المحتوى الجاهز بتاعها مكتوب ومختلف عن صفوف الخريطة: ٢٥ درسًا كاملة بنصها في طبقة «المرحلة صفر».</p>' +
+        '<a class="btn sm primary" href="#/entry">افتح المرحلة صفر (٢٥ درسًا)</a></div>' +
       '<p class="tiny muted" style="margin-top:16px">الـ' + A.fmt(m.lessonsSuspended) +
       ' درسًا المعزولة مش ظاهرة هنا ولا في أي صفحة: محتواها مصدره تطبيق مِضمار القديم وحقوقه غير محسومة. الأماكن محفوظة في الخريطة، والعنوان والمستوى والمتطلبات بس هما اللي بيتعرضوا.</p>';
   };
@@ -217,6 +231,9 @@ window.App.views = window.App.views || {};
       '<h1 style="font-size:18px">' + esc(u.code) + ' · ' + esc(u.title) + '</h1>' +
       '<p class="small muted">' + esc(u.domain) + ' · ' + esc(u.level) + ' · ' + A.fmt(u.lessons.length) + ' درس متاح</p>' +
       (u.suspendedCount ? '<p class="tiny muted">' + A.fmt(u.suspendedCount) + ' درسًا في الوحدة دي معزولة (حقوق غير محسومة) ومش ظاهرة.</p>' : '') +
+      (u.lessons.length ? '' : '<div class="card card-pad" style="margin-top:12px"><b class="small">مفيش درس متاح في الوحدة دي</b>' +
+        '<p class="small muted" style="margin:6px 0 10px">كل صفوفها معزولة لحد ما تتحدد الحقوق. اللي تقدر تقراه دلوقتي هو المرحلة صفر.</p>' +
+        '<a class="btn sm primary" href="#/entry">المرحلة صفر</a></div>') +
       '<div class="list" style="margin-top:12px">' + rows + '</div>';
   };
 

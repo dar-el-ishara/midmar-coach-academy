@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-28T13:15:35.597Z",
+  "at": "2026-12-28T14:22:19.041Z",
   "results": [
     {
       "name": "home renders",
       "ok": true,
-      "detail": "5490 chars"
+      "detail": "5896 chars"
     },
     {
       "name": "service worker active",
@@ -14,12 +14,12 @@
     {
       "name": "all assets cached",
       "ok": true,
-      "detail": "cache=mca-v1.0.0 entries=19"
+      "detail": "cache=mca-v1.1.0 entries=19"
     },
     {
       "name": "offline: home renders",
       "ok": true,
-      "detail": "len=5490 cards=12"
+      "detail": "len=5896 cards=12"
     },
     {
       "name": "offline: lesson opens",
@@ -44,7 +44,7 @@
     {
       "name": "quiz score saved",
       "ok": true,
-      "detail": "{\"P0-01\":{\"correct\":1,\"total\":7,\"at\":\"2026-12-28T13:15:33.713Z\"}}"
+      "detail": "{\"P0-01\":{\"correct\":1,\"total\":7,\"at\":\"2026-12-28T14:22:17.151Z\"}}"
     },
     {
       "name": "backup export/import round-trip",

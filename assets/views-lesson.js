@@ -15,6 +15,27 @@ window.App.views = window.App.views || {};
       '</div>';
   }
 
+  function nextStepCard(id) {
+    var L = A.idx.text[id];
+    var next = A.nextLesson(id);
+    var done = A.lessonDone(id);
+    return '<div class="card card-pad" style="margin-top:16px;border-color:#cfe6d8;background:#f6fbf8">' +
+      '<h2 style="font-size:15px;margin-bottom:8px">الخطوة اللي بعدها</h2>' +
+      '<ol class="small" style="padding-inline-start:18px;margin:0 0 12px">' +
+        '<li>نفّذ <b>المهمة التطبيقية</b> اللي في قسم E13 فوق — هي اللي بتحوّل القراية لتنفيذ.</li>' +
+        '<li>اختبر نفسك في الدرس (' + A.fmt(L.questions.length) + ' أسئلة).</li>' +
+        '<li>علّم الدرس كمقروء عشان يتحسب في تقدمك.</li>' +
+      '</ol>' +
+      '<div class="row wrap" style="gap:8px">' +
+        '<a class="btn sm" href="#/quiz/' + esc(id) + '">اختبر نفسك</a>' +
+        '<button class="btn sm ' + (done ? '' : 'primary') + '" data-done="' + esc(id) + '">' +
+          (done ? 'شيل علامة الإنجاز' : 'علّم كمقروء') + '</button>' +
+        (next ? '<a class="btn sm primary" href="#/lesson/' + esc(next.id) + '">اللي بعده: ' + esc(next.title.slice(0, 24)) + ' ←</a>' : '') +
+      '</div>' +
+      '<p class="tiny muted" style="margin:10px 0 0">المهام الميدانية الـ٨٢ مربوطة بالكفاءات مش بالدرس ده — شوفها من <a href="#/tasks">صفحة المهام</a>.</p>' +
+    '</div>';
+  }
+
   /* ------------------------------- lesson ------------------------------- */
   A.views.lesson = function (parts, params) {
     var id = parts[0];
@@ -81,6 +102,7 @@ window.App.views = window.App.views || {};
         (taskLinks ? '<div class="row wrap" style="gap:6px;margin-top:10px"><span class="tiny muted">المهمة الميدانية:</span>' + taskLinks + '</div>' : '') +
       '</div>' +
       '<div style="margin-top:12px">' + secs + '</div>' +
+      nextStepCard(id) +
       '<div class="tiny muted center" style="margin:18px 0 8px">المصدر: ' + esc(L.source) + '</div>';
 
     // handled in afterRender
@@ -155,11 +177,12 @@ window.App.views = window.App.views || {};
       '<a class="chip" href="#/lesson/' + esc(id) + '">الدرس</a></div>' +
       '<h1 style="font-size:17px">' + esc(L.title) + '</h1>' +
       '<p class="small muted">' + A.fmt(L.questions.length) + ' أسئلة · تقييم ذاتي</p>' +
-      '<div class="stack" style="margin-top:12px">' + cards + '</div>' +
-      '<div class="card card-pad" style="margin-top:14px;position:sticky;bottom:80px;background:#fff">' +
-        '<div class="row-between"><div><b id="score">0</b> / ' + A.fmt(L.questions.length) + '</div>' +
+      '<div class="card card-pad" id="quiz-bar" style="position:sticky;top:52px;z-index:15;margin:12px 0;background:#fff;border-color:#cfe6d8">' +
+        '<div class="row-between"><div><b id="score">0</b> / ' + A.fmt(L.questions.length) + ' <span class="tiny muted">أجبتهم صح</span></div>' +
         '<button class="btn primary sm" id="save-score">احفظ النتيجة</button></div>' +
-      '</div>';
+        '<div id="result" hidden style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px"></div>' +
+      '</div>' +
+      '<div class="stack">' + cards + '</div>';
   };
 
   A.afterQuiz = function (root, parts) {
@@ -212,6 +235,17 @@ window.App.views = window.App.views || {};
         st.quiz[id] = { correct: n, total: L.questions.length, at: new Date().toISOString() };
         Store.save();
         A.toast('اتحفظت: ' + n + ' من ' + L.questions.length);
+        var res = root.querySelector('#result');
+        var nxt = A.nextLesson(id);
+        if (res) {
+          res.hidden = false;
+          res.innerHTML = '<div class="row-between"><b>نتيجتك: ' + A.fmt(n) + ' من ' + A.fmt(L.questions.length) + '</b>' +
+            '<span class="chip brand">اتحفظت</span></div>' +
+            '<p class="tiny muted" style="margin:6px 0 8px">ده تقييم ذاتي: إنت اللي حكمت على إجابتك. الأسئلة مش بتتصحح لوحدها.</p>' +
+            '<div class="row wrap" style="gap:8px"><a class="btn sm" href="#/lesson/' + esc(id) + '">ارجع للدرس</a>' +
+            (nxt ? '<a class="btn sm primary" href="#/lesson/' + esc(nxt.id) + '">اللي بعده: ' + esc(nxt.title.slice(0, 22)) + ' ←</a>' : '') +
+            '</div>';
+        }
       }
     });
   };

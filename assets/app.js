@@ -109,6 +109,31 @@
     });
   }
 
+  /* ---------------- navigation helpers ---------------- */
+  A.nextLesson = function (id) {
+    var e = A.idx.entry[id];
+    if (e) {
+      var list = A.data.entry.lessons;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id && list[i + 1]) return { id: list[i + 1].id, title: list[i + 1].title };
+      }
+      return null;
+    }
+    var L = A.idx.text[id];
+    if (L && L.mapCode) {
+      var m = A.idx.lesson[L.mapCode];
+      var u = m && A.idx.unit[m.unitUid];
+      if (!u) return null;
+      for (var k = 0; k < u.lessons.length; k++) {
+        if (u.lessons[k].code === L.mapCode) {
+          var nx = u.lessons[k + 1];
+          return nx && nx.lessonId ? { id: nx.lessonId, title: nx.title } : null;
+        }
+      }
+    }
+    return null;
+  };
+
   /* ---------------- router ---------------- */
   function parseHash() {
     var h = (location.hash || '#/').replace(/^#/, '');

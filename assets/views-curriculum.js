@@ -37,6 +37,20 @@ window.App.views = window.App.views || {};
       '<div class="bar" style="margin-top:10px"><i style="width:' + A.pct(done, d.count) + '%"></i></div></div>';
   }
 
+  function mclBlock() {
+    var mcl = A.idx.index.filter(function (x) { return x.id.indexOf('MCL-') === 0; });
+    if (!mcl.length) return '';
+    var rows = mcl.map(function (x) {
+      return '<a class="item" href="#/lesson/' + esc(x.id) + '"><div class="idx">' + esc(x.id.replace('MCL-', '')) + '</div>' +
+        '<div class="body"><h3>' + esc(x.title) + '</h3><div class="sub">' + A.chip(x.id, 'ghost') +
+        (x.compNum ? '<span>كفاءة ' + A.fmt(x.compNum) + '</span>' : '') +
+        '<span>' + A.fmt(x.qCount) + ' أسئلة</span></div></div></a>';
+    }).join('');
+    return '<div class="section-title"><h2>دروس كفاءات مضافة</h2><span class="tiny muted">' + A.fmt(mcl.length) + ' دروس</span></div>' +
+      '<p class="tiny muted" style="margin:-4px 0 10px">دروس بتفتح كفاءات مش موجودة في خريطة الـ٣٣٥، وعشان كده مش متحطّة جوه مرحلة.</p>' +
+      '<div class="list">' + rows + '</div>';
+  }
+
   /* ------------------------------- home ------------------------------- */
   A.views.home = function () {
     var m = A.data.meta.counts;
@@ -119,6 +133,7 @@ window.App.views = window.App.views || {};
         '<a class="item" href="#/measure"><div class="idx">◔</div><div class="body"><h3>القياس</h3><div class="sub">' + A.fmt(m.measurements) + ' مؤشر وعتبة</div></div></a>' +
         '<a class="item" href="#/quiz"><div class="idx">؟</div><div class="body"><h3>اختبر نفسك</h3><div class="sub">' + A.fmt(m.questions) + ' سؤال</div></div></a>' +
       '</div>' +
+      '<a class="btn block" style="margin-top:10px" href="#/lessons">فهرس الدروس ال٣١</a>' +
       '<div class="tiny muted center" style="margin-top:18px">MIDMAR COACH ACADEMY · نسخة ' + esc((A.data.meta.version || '1.0.0')) + '</div>';
   };
 
@@ -148,7 +163,7 @@ window.App.views = window.App.views || {};
 
     var done = d.lessons.filter(function (e) { return A.lessonDone(e.id); }).length;
     return '<h1 style="font-size:18px">المرحلة صفر — ابدأ من هنا</h1>' +
-      '<p class="small muted">' + A.fmt(d.count) + ' درسًا مدخلًا، كل واحد بنص كامل: ١٣ عنصر + ٧ أسئلة + رسمة.</p>' +
+      '<p class="small muted">' + A.fmt(d.count) + ' درسًا مدخلًا، كل واحد بنص كامل: ١٣ عنصر + ٧ أسئلة + رسمة. <a href="#/lessons">فهرس كل الدروس</a></p>' +
       '<div class="card card-pad" style="margin-top:10px;background:#f8fbf9">' +
         '<p class="small" style="margin:0"><b>الخيوط الثمانية</b> = المواضيع اللي المنهج كله مبني عليها: القوانين والسلامة · علوم الجسم · علوم اللاعب · علم التدريب · اللعبة · عين المدرب · التخصصات · القيادة. كل درس هنا واقع تحت خيط، والترتيب بيمشي من الأسهل للأصعب.</p>' +
       '</div>' +
@@ -183,6 +198,7 @@ window.App.views = window.App.views || {};
         '<b class="small">المرحلة ٠ في الخريطة كل دروسها معزولة</b>' +
         '<p class="small" style="margin:6px 0 10px">المحتوى الجاهز بتاعها مكتوب ومختلف عن صفوف الخريطة: ٢٥ درسًا كاملة بنصها في طبقة «المرحلة صفر».</p>' +
         '<a class="btn sm primary" href="#/entry">افتح المرحلة صفر (٢٥ درسًا)</a></div>' +
+      mclBlock() +
       '<p class="tiny muted" style="margin-top:16px">الـ' + A.fmt(m.lessonsSuspended) +
       ' درسًا المعزولة مش ظاهرة هنا ولا في أي صفحة: محتواها مصدره تطبيق مِضمار القديم وحقوقه غير محسومة. الأماكن محفوظة في الخريطة، والعنوان والمستوى والمتطلبات بس هما اللي بيتعرضوا.</p>';
   };
@@ -257,6 +273,47 @@ window.App.views = window.App.views || {};
           (c ? '<tr><td>الكفاءة</td><td><a href="#/competency/' + c.n + '">' + A.fmt(c.n) + ' · ' + esc(c.text) + '</a></td></tr>' : '') +
         '</table>' +
       '</div>';
+  };
+
+  /* --------------------------- all written lessons --------------------------- */
+  A.views.lessons = function () {
+    var all = A.idx.index;
+    var entry = all.filter(function (x) { return x.id.indexOf('P0-') === 0; });
+    var mcl = all.filter(function (x) { return x.id.indexOf('MCL-') === 0; });
+
+    function row(x) {
+      var done = A.lessonDone(x.id);
+      return '<a class="item" data-text="' + esc((x.id + ' ' + x.title).toLowerCase()) + '" href="#/lesson/' + esc(x.id) + '">' +
+        '<div class="idx">' + (done ? '✓' : esc(x.id.replace('P0-', '').replace('MCL-', ''))) + '</div>' +
+        '<div class="body"><h3>' + esc(x.title) + '</h3>' +
+        '<div class="sub">' + A.chip(x.id, 'ghost') +
+          (x.compNum ? '<span>كفاءة ' + A.fmt(x.compNum) + '</span>' : '') +
+          '<span>' + A.fmt(x.qCount) + ' أسئلة</span>' +
+          (done ? A.chip('خلصته', 'brand') : '') +
+        '</div></div></a>';
+    }
+
+    return '<h1 style="font-size:18px;margin-bottom:4px">فهرس الدروس</h1>' +
+      '<p class="small muted">' + A.fmt(all.length) + ' درسًا عندهم نص كامل — دول اللي تقدر تقراهم وتختبر نفسك فيهم دلوقتي. ' +
+      'الباقي في خريطة المنهج أماكن محفوظة من غير نص.</p>' +
+      '<div class="searchbar" style="margin-top:12px"><span class="mag">⌕</span>' +
+      '<input type="search" id="les-q" placeholder="دوّر باسم الدرس أو كوده" autocomplete="off"></div>' +
+      '<div class="section-title"><h2>المرحلة صفر</h2><span class="tiny muted">' + A.fmt(entry.length) + ' درسًا</span></div>' +
+      '<div class="list" id="les-a">' + entry.map(row).join('') + '</div>' +
+      '<div class="section-title"><h2>دروس كفاءات مضافة</h2><span class="tiny muted">' + A.fmt(mcl.length) + ' دروس</span></div>' +
+      '<div class="list" id="les-b">' + mcl.map(row).join('') + '</div>';
+  };
+
+  A.afterLessons = function (root) {
+    var q = root.querySelector('#les-q');
+    if (!q) return;
+    var items = Array.prototype.slice.call(root.querySelectorAll('.list .item'));
+    q.addEventListener('input', function () {
+      var v = q.value.trim().toLowerCase();
+      items.forEach(function (it) {
+        it.style.display = (!v || it.getAttribute('data-text').indexOf(v) >= 0) ? '' : 'none';
+      });
+    });
   };
 
   /* -------------------------------- about -------------------------------- */

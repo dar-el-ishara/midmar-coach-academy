@@ -168,7 +168,7 @@
 
     // active tab
     var map = { home: 'home', curriculum: 'curriculum', stage: 'curriculum', unit: 'curriculum',
-      lesson: 'curriculum', plan: 'curriculum', entry: 'curriculum', tasks: 'tasks', task: 'tasks',
+      lesson: 'curriculum', plan: 'curriculum', entry: 'curriculum', lessons: 'curriculum', tasks: 'tasks', task: 'tasks',
       competencies: 'competencies', competency: 'competencies', measure: 'competencies',
       progress: 'progress', quiz: 'curriculum' };
     var active = map[route] || '';
@@ -184,7 +184,8 @@
     }
 
     var hooks = { tasks: A.afterTasks, competencies: A.afterCompetencies,
-      measure: A.afterMeasure, progress: A.afterProgress, search: A.afterSearch };
+      measure: A.afterMeasure, progress: A.afterProgress, search: A.afterSearch,
+      lessons: A.afterLessons };
     if (route === 'lesson') A.afterRender = function () { A.afterLesson(viewEl, r.params); };
     else if (route === 'quiz') A.afterRender = function () { A.afterQuiz(viewEl, r.parts.slice(1)); };
     else if (hooks[route]) A.afterRender = function () { hooks[route](viewEl, r.parts.slice(1), r.params); };

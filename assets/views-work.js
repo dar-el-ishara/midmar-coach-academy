@@ -173,7 +173,7 @@ window.App.views = window.App.views || {};
       ['طريقة القياس', c.measure], ['متى يُعد ناجحًا', c.success],
       ['معيار الأداء قبل الانتقال', c.performanceGate],
       ['حالة السند', c.evidenceStatus], ['درجة الدليل', c.evidenceGrade],
-      ['السند', c.evidenceSource], ['تغطية مكتملة؟', c.coverage], ['ناقص إيه', c.missing],
+      ['السند', c.evidenceSource], ['تغطية ورقية كاملة؟ (درس + مهمة + قياس)', c.coverage], ['ناقص إيه', c.missing],
       ['تعديل ٢٨/١٢', c.amendment], ['مبرر التعديل', c.amendmentWhy]
     ].filter(function (r) { return r[1] && r[1] !== '—'; }).map(function (r) {
       return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
@@ -188,6 +188,9 @@ window.App.views = window.App.views || {};
         '<h1>' + esc(c.text) + '</h1>' +
         '<div class="row wrap" style="gap:6px;margin-top:10px">' + tasks + '</div>' +
         '<table class="meta-table" style="margin-top:12px">' + rows + '</table>' +
+        '<p class="tiny" style="margin:10px 0 0;background:#fffdf7;border:1px solid #f0dfb6;border-radius:10px;padding:8px 10px">' +
+          '<b>«تغطية ورقية»</b> معناها إن الدرس والمهمة والقياس موجودين على الورق — مش إن حد اكتسب الكفاءة. ' +
+          'القياس على متعلم حقيقي لحد دلوقتي: <b>٠</b>.</p>' +
       '</div>' +
       (meas ? '<div class="card card-pad" style="margin-top:12px"><h2 style="font-size:14px;margin-bottom:6px">القياس</h2>' +
         '<p class="small" style="margin:0 0 6px"><b>المؤشر:</b> ' + esc(meas.indicator) + '</p>' +

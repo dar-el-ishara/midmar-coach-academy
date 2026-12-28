@@ -1,7 +1,7 @@
 /* MIDMAR COACH ACADEMY — service worker.
    Cache-first for the app shell and the whole curriculum, so it opens offline
    after the first visit. A new build bumps CACHE and the old one is dropped. */
-const CACHE = 'mca-v1.1.2';
+const CACHE = 'mca-v1.1.3';
 
 const ASSETS = [
   './',

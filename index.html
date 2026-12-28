@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f4a">
+<meta name="description" content="MIDMAR COACH ACADEMY — منهج إعداد مدرب كرة القدم من الصفر. يفتح أوفلاين بعد أول فتح.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MIDMAR CA">
+<title>MIDMAR COACH ACADEMY</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div id="app-loading" class="loading">
+  <div class="loading-mark">MCA</div>
+  <p>بيجهّز المنهج…</p>
+</div>
+
+<header class="topbar" id="topbar" hidden>
+  <a class="brand" href="#/" aria-label="الرئيسية">
+    <span class="brand-mark">MCA</span>
+    <span class="brand-text">MIDMAR<small>COACH ACADEMY</small></span>
+  </a>
+  <div class="topbar-actions">
+    <a class="icon-btn" href="#/search" aria-label="بحث">⌕</a>
+  </div>
+</header>
+
+<main id="view" hidden></main>
+
+<nav class="tabbar" id="tabbar" hidden aria-label="التنقل">
+  <a href="#/" data-tab="home"><span>⌂</span>الرئيسية</a>
+  <a href="#/curriculum" data-tab="curriculum"><span>▤</span>المنهج</a>
+  <a href="#/tasks" data-tab="tasks"><span>✓</span>المهام</a>
+  <a href="#/competencies" data-tab="competencies"><span>◎</span>الكفاءات</a>
+  <a href="#/progress" data-tab="progress"><span>◔</span>تقدمي</a>
+</nav>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="assets/md.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/views-curriculum.js"></script>
+<script src="assets/views-lesson.js"></script>
+<script src="assets/views-work.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

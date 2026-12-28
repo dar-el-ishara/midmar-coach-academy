@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-28T13:15:35.597Z",
+  "results": [
+    {
+      "name": "home renders",
+      "ok": true,
+      "detail": "5490 chars"
+    },
+    {
+      "name": "service worker active",
+      "ok": true,
+      "detail": "state=activated scope=http://127.0.0.1:8199/"
+    },
+    {
+      "name": "all assets cached",
+      "ok": true,
+      "detail": "cache=mca-v1.0.0 entries=19"
+    },
+    {
+      "name": "offline: home renders",
+      "ok": true,
+      "detail": "len=5490 cards=12"
+    },
+    {
+      "name": "offline: lesson opens",
+      "ok": true,
+      "detail": "sections=18 title=إيه هي كورة القدم: اللعبة والق"
+    },
+    {
+      "name": "offline: 82 tasks listed",
+      "ok": true,
+      "detail": "82 items"
+    },
+    {
+      "name": "progress saved to localStorage",
+      "ok": true,
+      "detail": "[\"P0-01\"]"
+    },
+    {
+      "name": "progress survives reload",
+      "ok": true,
+      "detail": "شيل علامة الإنجاز"
+    },
+    {
+      "name": "quiz score saved",
+      "ok": true,
+      "detail": "{\"P0-01\":{\"correct\":1,\"total\":7,\"at\":\"2026-12-28T13:15:33.713Z\"}}"
+    },
+    {
+      "name": "backup export/import round-trip",
+      "ok": true,
+      "detail": "{\"before\":1,\"afterReset\":0,\"afterImport\":1,\"bytes\":345}"
+    },
+    {
+      "name": "measurement recorded",
+      "ok": true,
+      "detail": "[{\"comp\":2,\"learner\":\"اختبار آلي\",\"date\":\"2026-12-28\",\"achieved\":true,\"note\":\"\"}]"
+    },
+    {
+      "name": "search returns results offline",
+      "ok": true,
+      "detail": "21 results"
+    },
+    {
+      "name": "no page errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
